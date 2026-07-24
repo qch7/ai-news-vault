@@ -7,7 +7,7 @@ output:
   filename_prefixes:
     openai: openai
     claude: claude
-  save_html: true
+  save_html: false
   clean_text: true
   text_format: md
 

@@ -1,6 +1,6 @@
 ---
 name: ai-news
-description: Archive OpenAI News and Claude Blog overview pages or individual articles into clean, dated Markdown and optional rendered HTML through a bundled ai-news CLI. Use when an agent needs to save, incrementally update, retry, clean, rename, or audit OpenAI/Claude article archives, including Load More or View More expansion, locale-specific OpenAI output, publication-date correction, and CDP verification workflows.
+description: Archive OpenAI News and Claude Blog overview pages or individual articles into clean, dated Markdown by default, with optional rendered HTML through a bundled ai-news CLI. Use when an agent needs to save, incrementally update, retry, clean, rename, or audit OpenAI/Claude article archives, including Load More or View More expansion, locale-specific OpenAI output, publication-date correction, and CDP verification workflows.
 ---
 
 # AI News Vault
@@ -19,6 +19,7 @@ uv run --project scripts ai-news <url> --config scripts/config.yaml <options>
 
 4. Pass an explicit output directory with `-o` so archives are stored outside the installed Skill.
 5. Let `uv` create the scripts environment on first use. Install Playwright Chromium only if launch or persistent mode reports that it is missing; CDP mode normally uses the user's Edge or Chrome.
+6. Save Markdown only by default. Add `--html` only when the user explicitly requests rendered HTML.
 
 ## Archive OpenAI News
 
@@ -77,8 +78,9 @@ uv run --project scripts ai-news --config scripts/config.yaml --mode cdp --retry
 ## Operational rules
 
 - Keep one `saved_urls.yaml` per locale-specific archive.
+- Prefer Markdown-only archives. Use `--html` for rendered HTML and `--no-html` to override a configuration that enables it.
 - Treat the Markdown publication date as authoritative when HTML metadata disagrees.
 - Leave `auto_pass: true` enabled for unattended runs. Use `--no-auto-pass` for real CAPTCHA review. Explicit `--pause` always waits.
 - Do not delete unrelated archives. Use maintenance commands for repairs.
 - Report saved count, output directory, failure files, and warnings after a batch.
-- Diagnose suspicious output by comparing HTML/Markdown stem pairs and Markdown dates.
+- When HTML was requested, diagnose suspicious output by comparing HTML/Markdown stem pairs and Markdown dates.

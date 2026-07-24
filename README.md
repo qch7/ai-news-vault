@@ -2,7 +2,7 @@
 
 [English](README-en.md)
 
-通过真实浏览器将 [OpenAI News](https://openai.com/news/) 和 [Claude Blog](https://claude.com/blog) 归档为干净、带发布时间、适合 Obsidian 阅读的 Markdown，并可选择保留浏览器渲染后的 HTML。
+通过真实浏览器将 [OpenAI News](https://openai.com/news/) 和 [Claude Blog](https://claude.com/blog) 归档为干净、带发布时间、适合 Obsidian 阅读的 Markdown。默认只保存 Markdown，需要时可通过 `--html` 同时保留浏览器渲染后的 HTML。
 
 项目同时提供：
 
@@ -14,7 +14,7 @@
 - 自动识别 OpenAI News 和 Claude Blog 总览页；
 - 自动展开 OpenAI 的 “Load More” 和 Claude 的 “View More”；
 - 增量保存，并在到达已保存内容时提前停止，避免每次扫描全部历史文章；
-- 输出 `YYYY-MM-DD_站点_标题.md`，可同时保存同名 HTML；
+- 默认输出 `YYYY-MM-DD_站点_标题.md`，传入 `--html` 可同时保存同名 HTML；
 - 清理导航、按钮、分享控件和页脚，保留标题、列表、引用、链接与代码块；
 - 支持 OpenAI 多语言 URL，并隔离不同语言的保存清单；
 - 支持失败重试、从 HTML 重新生成 Markdown、从 Markdown 日期修复旧文件名；
@@ -137,8 +137,8 @@ uv run ai-news "https://openai.com/index/introducing-openai-presence/" --mode cd
 常用输出选项：
 
 ```powershell
-# 只保存 Markdown，不保存 HTML
-uv run ai-news "<article-url>" --mode cdp --single --no-html -o output
+# 默认只保存 Markdown；显式同时保存 HTML
+uv run ai-news "<article-url>" --mode cdp --single --html -o output
 
 # 保存纯文本
 uv run ai-news "<article-url>" --mode cdp --single --text-format txt -o output
@@ -203,7 +203,7 @@ browser_preference:
 
 output:
   dir: output
-  save_html: true
+  save_html: false
   clean_text: true
   text_format: md
 
@@ -217,7 +217,7 @@ batch:
 auto_pass: false
 ```
 
-CLI 参数会临时覆盖配置。完整配置项请直接查看 `config.example.yaml`。
+CLI 参数会临时覆盖配置。默认只保存 Markdown；使用 `--html` 开启 HTML，或用 `--no-html` 覆盖已开启 HTML 的本机配置。完整配置项请直接查看 `config.example.yaml`。
 
 ### `auto_pass` 与验证页面
 
@@ -270,7 +270,7 @@ cp -R ./skills/ai-news/. ~/.codex/skills/ai-news/
 
 ```text
 $ai-news 增量保存最新的 OpenAI News 英文文章到指定目录
-$ai-news 保存 Claude Blog，并检查 HTML 与 Markdown 的发布时间和文件名
+$ai-news 保存 Claude Blog，并检查 Markdown 的发布时间和文件名；仅在需要时同时保存 HTML
 ```
 
 Skill 第一次运行时会通过 `uv` 为其 `scripts` 目录创建独立环境。Skill 配置默认开启 `auto_pass` 以便 Agent 无人值守运行；遇到真实验证码时应要求 Agent 使用 `--no-auto-pass` 并等待人工验证。
@@ -297,6 +297,6 @@ uv build
 ## 隐私与限制
 
 - 浏览器 profile、`config.yaml`、输出文章和测试缓存已在 `.gitignore` 中排除；提交前仍建议检查 Git 暂存区。
-- HTML 来自浏览器渲染结果，可能包含站点公开页面中的脚本和资源地址；如只需要正文，使用 `--no-html`。
+- 默认不会保存 HTML。使用 `--html` 后，渲染结果可能包含站点公开页面中的脚本和资源地址。
 - 网页结构变化可能导致链接发现或正文选择器失效，请先用 `--max-pages 1` 小范围验证。
 - 请遵守目标网站的服务条款、版权要求和合理访问频率。

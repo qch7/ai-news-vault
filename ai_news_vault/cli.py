@@ -46,6 +46,13 @@ def configure_console_output() -> None:
                 pass
 
 
+def resolve_save_html(config: dict, cli_value: bool | None) -> bool:
+    """默认仅保存正文文件，并允许 CLI 显式覆盖配置。"""
+    if cli_value is not None:
+        return cli_value
+    return bool_from_config(config, "output.save_html", False)
+
+
 def parse_args() -> argparse.Namespace:
     """定义命令行接口；YAML 可覆盖的大部分选项都保留 CLI 临时覆盖入口。"""
     parser = argparse.ArgumentParser(
@@ -91,9 +98,14 @@ def parse_args() -> argparse.Namespace:
         help="OpenAI language/locale, for example en or zh-Hans-CN. Defaults to config language.",
     )
     parser.add_argument(
-        "--no-html",
-        action="store_true",
-        help="Only save extracted article files; do not save rendered HTML files.",
+        "--html",
+        dest="save_html",
+        action=argparse.BooleanOptionalAction,
+        default=None,
+        help=(
+            "Also save rendered HTML files. Disabled by default; --no-html explicitly "
+            "keeps Markdown/TXT only."
+        ),
     )
     parser.add_argument(
         "--text-format",
@@ -172,7 +184,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--pause",
         action="store_true",
-        help="In persistent/cdp mode, always wait for Enter before saving the final HTML.",
+        help="In persistent/cdp mode, always wait for Enter before saving the final page.",
     )
     parser.add_argument(
         "--auto-pass",
@@ -278,9 +290,7 @@ def main() -> None:
     browser_preference = [str(name).lower() for name in browser_preference]
 
     output_dir = args.output or output_dir_from_config(config)
-    save_html = bool_from_config(config, "output.save_html", True)
-    if args.no_html:
-        save_html = False
+    save_html = resolve_save_html(config, args.save_html)
     clean_text = bool_from_config(config, "output.clean_text", True)
     if args.raw_text:
         clean_text = False

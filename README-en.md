@@ -2,7 +2,7 @@
 
 [简体中文](README.md)
 
-Archive [OpenAI News](https://openai.com/news/) and [Claude Blog](https://claude.com/blog) through a real browser as clean, publication-dated, Obsidian-friendly Markdown, with optional rendered HTML.
+Archive [OpenAI News](https://openai.com/news/) and [Claude Blog](https://claude.com/blog) through a real browser as clean, publication-dated, Obsidian-friendly Markdown. Markdown-only output is the default; add `--html` when rendered HTML is also needed.
 
 The project provides both:
 
@@ -14,7 +14,7 @@ The project provides both:
 - Detect OpenAI News and Claude Blog overview pages automatically;
 - expand OpenAI “Load More” and Claude “View More” controls;
 - update incrementally and stop at the saved frontier instead of scanning the full archive every time;
-- create `YYYY-MM-DD_site_title.md` files with optional matching HTML;
+- create `YYYY-MM-DD_site_title.md` files by default, with matching HTML when `--html` is supplied;
 - remove navigation, buttons, sharing controls, and footers while preserving headings, lists, quotes, links, and code blocks;
 - support locale-specific OpenAI URLs and separate manifests per locale;
 - retry failures, regenerate Markdown from HTML, and repair old filenames from Markdown dates;
@@ -137,8 +137,8 @@ uv run ai-news "https://openai.com/index/introducing-openai-presence/" --mode cd
 Common output options:
 
 ```powershell
-# Save Markdown only, without HTML
-uv run ai-news "<article-url>" --mode cdp --single --no-html -o output
+# Markdown-only is the default; explicitly save matching HTML as well
+uv run ai-news "<article-url>" --mode cdp --single --html -o output
 
 # Save plain text
 uv run ai-news "<article-url>" --mode cdp --single --text-format txt -o output
@@ -203,7 +203,7 @@ browser_preference:
 
 output:
   dir: output
-  save_html: true
+  save_html: false
   clean_text: true
   text_format: md
 
@@ -217,7 +217,7 @@ batch:
 auto_pass: false
 ```
 
-CLI arguments temporarily override configuration values. See `config.example.yaml` for the complete public configuration.
+CLI arguments temporarily override configuration values. Markdown-only output is the default; use `--html` to enable HTML or `--no-html` to override a local configuration that enables it. See `config.example.yaml` for the complete public configuration.
 
 ### `auto_pass` and verification pages
 
@@ -270,7 +270,7 @@ Start a new Agent task after installation, for example:
 
 ```text
 $ai-news Incrementally archive the latest English OpenAI News articles to a specified directory.
-$ai-news Archive Claude Blog and verify publication dates and matching HTML/Markdown filenames.
+$ai-news Archive Claude Blog and verify Markdown publication dates and filenames; include HTML only when needed.
 ```
 
 On first use, the Skill lets `uv` create an isolated environment for its `scripts` directory. Its bundled configuration enables `auto_pass` for unattended Agent runs; for a real CAPTCHA, instruct the Agent to use `--no-auto-pass` and wait for human verification.
@@ -297,6 +297,6 @@ uv build
 ## Privacy and limitations
 
 - Browser profiles, `config.yaml`, archived output, and test caches are excluded by `.gitignore`; still inspect the Git staging area before publishing.
-- Rendered HTML may contain scripts and resource URLs from the public source page. Use `--no-html` if only readable content is needed.
+- HTML is not saved by default. When `--html` is used, rendered files may contain scripts and resource URLs from the public source page.
 - Site layout changes can break URL discovery or article selectors. Validate a small run with `--max-pages 1` first.
 - Follow the target site's terms, copyright requirements, and reasonable request rates.

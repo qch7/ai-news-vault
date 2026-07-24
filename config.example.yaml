@@ -8,7 +8,8 @@ output:
   filename_prefixes:
     openai: openai
     claude: claude
-  save_html: true
+  # 默认仅保存 Markdown；需要浏览器渲染后的 HTML 时改为 true 或传入 --html。
+  save_html: false
   clean_text: true
   text_format: md
 

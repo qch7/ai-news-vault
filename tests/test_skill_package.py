@@ -30,6 +30,7 @@ def test_skill_agent_metadata_and_portable_config() -> None:
 
     assert "$ai-news" in agent_metadata["interface"]["default_prompt"]
     assert skill_config["output"]["dir"] == "output"
+    assert skill_config["output"]["save_html"] is False
     assert skill_config["language"] == "en"
     assert skill_config["auto_pass"] is True
 
@@ -51,6 +52,7 @@ def test_public_example_config_is_portable() -> None:
     assert "D:/" not in example_text
     assert "C:/" not in example_text
     assert example_config["output"]["dir"] == "output"
+    assert example_config["output"]["save_html"] is False
     assert example_config["language"] == "en"
     assert example_config["auto_pass"] is False
 

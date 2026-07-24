@@ -1,0 +1,4 @@
+interface:
+  display_name: "AI News Vault"
+  short_description: "Archive OpenAI News and Claude Blog to Markdown"
+  default_prompt: "Use $ai-news to archive the latest OpenAI News or Claude Blog articles as dated Markdown."

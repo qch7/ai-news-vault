@@ -1,0 +1,51 @@
+browser_preference:
+  - edge
+  - chrome
+
+output:
+  dir: output
+  # 文件名格式：YYYY-MM-DD_站点_标题；无发布时间时省略日期。
+  filename_prefixes:
+    openai: openai
+    claude: claude
+  save_html: true
+  clean_text: true
+  text_format: md
+
+language: en
+
+batch:
+  auto_for_overview: true
+  max_pages:
+  saved_urls_file: saved_urls.yaml
+  incremental:
+    # 连续遇到这些已保存文章后停止加载旧列表；设为 0 可全量扫描。
+    stop_after_saved: 3
+  retry:
+    max_attempts: 3
+    wait_ms: 3000
+    failed_urls_file: failed_urls.txt
+  load_more:
+    enabled: true
+    max_clicks:
+    wait_ms: 1500
+
+cdp:
+  edge:
+    url: http://127.0.0.1:9333
+    port: 9333
+    user_data_dir: .browser-profile-edge
+  chrome:
+    url: http://127.0.0.1:9222
+    port: 9222
+    user_data_dir: .browser-profile-chrome
+
+persistent:
+  user_data_dir: .browser-profile
+
+min_text_chars: 500
+timeout_ms: 60000
+post_load_wait_ms: 2000
+
+# true 会在疑似拦截/空白页时仅警告并继续；需要人工验证时建议保持 false。
+auto_pass: false

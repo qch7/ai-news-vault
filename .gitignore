@@ -1,0 +1,25 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+*.py[cod]
+.coverage
+htmlcov/
+build/
+dist/
+*.egg-info/
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# 仓库根目录的本机配置可能包含输出目录、浏览器 profile 等环境相关路径。
+/config.yaml
+
+# 浏览器会话与批量采集结果均为本机生成。
+.browser-profile/
+.browser-profile-*/
+output/
+
+# 临时回归测试目录。
+.tmp-*/

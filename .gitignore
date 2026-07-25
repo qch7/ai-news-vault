@@ -21,5 +21,8 @@ Thumbs.db
 .browser-profile-*/
 output/
 
+# Obsidian 插件运行时设置可能包含 API Key 和本机 GPT-SoVITS 路径。
+/obsidian/plugins/aloud-tts/data.json
+
 # 临时回归测试目录。
 .tmp-*/
